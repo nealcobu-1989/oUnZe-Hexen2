@@ -1,8 +1,10 @@
+<img src="docs/icon.jpg" alt="oUnZe Hexen II icon" width="128" align="right">
+
 # oUnZe Hexen II
 
 **Hexen II and Portal of Praevus on the Nintendo Switch 2**, with [Hammer of Thyrion (uHexen2)](https://sourceforge.net/projects/uhexen2/).
 
-[All the ports](../../README.md) · [Downloads](https://github.com/nealcobu-1989/oUnZeDoom/releases) · [Credits](CREDITS.md)
+[Español](README.es.md) · [The other ports](#the-other-ports) · [Downloads](https://github.com/nealcobu-1989/oUnZe-Hexen2/releases) · [Credits](CREDITS.md)
 
 > Unofficial, and without game data: you need your own copy. Please report problems with this port here.
 
@@ -12,7 +14,7 @@
 2. Copy the `data1` folder of your Hexen II (paks, `progs.dat`, `progs2.dat`, `hexen.rc` and `strings.txt`) into `sdmc:/switch/hexen2/`.
 3. Open it from the homebrew menu.
 
-[Game files](../../docs/GAME-FILES.md#ounze-hexen-ii) lists what to copy, with sizes, and which editions work ([en español](../../docs/GAME-FILES.es.md#ounze-hexen-ii)).
+[Game files](docs/GAME-FILES.md) lists what to copy, with sizes, and which editions work ([en español](docs/GAME-FILES.es.md)).
 
 ## What it does
 
@@ -73,3 +75,23 @@ The engine runs on its own 8 MB-stack thread; `Sys_Quit`/`Sys_Error` longjmp bac
 sound thread and closes the framebuffer, main joins the engine thread, the watchdog is stopped, `nxhal_leave`
 counts the threads left (none expected) and the NRO starts itself again for the launcher (`envSetNextLoad`), or
 returns to the homebrew menu after an error, a HOME-menu close, or with `no-relaunch.txt`.
+
+## Licence
+
+GPL-3.0 as a whole. The engine and libraries keep their own licences, in [`licenses/`](licenses) and in the credits. The launcher
+art derives from the UZDoom logo and is CC BY-SA 4.0.
+
+## Made with Claude
+
+This port was developed with **Claude**, Anthropic's AI model. Claude wrote most of the code, the patches, the build scripts
+and the documentation. The project's maintainer directed the work, decided what the port should be, and tested it on a real
+Switch 2.
+
+## The other ports
+
+- [oUnZeDoom](https://github.com/nealcobu-1989/oUnZeDoom): Doom, Heretic, Hexen, Strife and mods
+- [oUnZe-Raze](https://github.com/nealcobu-1989/oUnZe-Raze): Blood, Duke Nukem 3D, Shadow Warrior and more
+- [oUnZe-Quake](https://github.com/nealcobu-1989/oUnZe-Quake): Quake
+- [oUnZe-Quake2](https://github.com/nealcobu-1989/oUnZe-Quake2): Quake II
+- [oUnZe-RTCW](https://github.com/nealcobu-1989/oUnZe-RTCW): Return to Castle Wolfenstein
+- [libounze](https://github.com/nealcobu-1989/libounze): the library they share, for anyone porting another engine

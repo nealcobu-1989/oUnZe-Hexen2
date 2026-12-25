@@ -1,2 +1,5 @@
-work/
-out/
+/work/
+/out/
+*.nro
+*.elf
+*.nacp

@@ -5,10 +5,10 @@
 #   Env: WORK (sources and build trees), OUT (the SD folder, e.g. .../sd or .../sd1). Defaults below.
 # Fetches uHexen2 and stb at the commits pinned in ../upstream.env, applies ../patches/apply.py, configures with
 # libounce's Switch2.cmake (Switch 2) or devkitPro's Switch.cmake (Switch), builds and packs hexen2.nro with its
-# romfs (launcher fonts and art from oUnZeDoom's port/launcher, h2patch's delta files).
+# romfs (launcher fonts and art from launcher/, h2patch's delta files).
 set -e
-HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)     # engines/hexen2
-REPO=$(cd "$HERE/../.." && pwd)                            # the oUnZeDoom clone
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)     # this repository
+REPO=$HERE
 source "$HERE/upstream.env"
 DEVKITPRO=${DEVKITPRO:-/opt/devkitpro}
 TARGET=${TARGET:-switch2}
@@ -62,7 +62,7 @@ rm -rf "$ROMFS"; mkdir -p "$ROMFS/launcher" "$ROMFS/patchdat/data1"
 for f in Cinzel-ExtraBold.ttf NewRocker-Regular.ttf noto-sans.ttf MPLUS1Code-Bold.ttf OFL-Cinzel.txt OFL-NewRocker.txt \
          OFL-NotoSans.txt OFL-MPLUS1Code.txt bg.jpg row.png row_sel.png panel.png btn_A.png btn_B.png btn_X.png \
          btn_Y.png btn_plus.png; do
-  cp "$REPO/port/launcher/$f" "$ROMFS/launcher/"
+  cp "$REPO/launcher/$f" "$ROMFS/launcher/"
 done
 cp "$WORK"/uhexen2/gamecode/patch111/patchdat/data1/*.xd3 "$ROMFS/patchdat/data1/"
 VERSION=$(cat "$HERE/VERSION")
@@ -74,7 +74,7 @@ cp "$HERE/README-SD.txt" "$DEST/"
 cp "$WORK/uhexen2/docs/COPYING" "$DEST/licenses/GPL-2.0-uHexen2.txt"
 cp "$REPO/LICENSE" "$DEST/licenses/GPL-3.0-oUnZeDoom.txt"
 cp "$HERE/CREDITS.md" "$DEST/licenses/CREDITS.md"
-cp "$REPO"/port/launcher/OFL-*.txt "$DEST/licenses/"
+cp "$REPO"/launcher/OFL-*.txt "$DEST/licenses/"
 cp "$WORK/stb/LICENSE" "$DEST/licenses/stb-LICENSE.txt"
 ls -la "$DEST/hexen2.nro" "$ELF"
 aarch64-none-elf-size "$ELF" || true
